@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --sky-deep: #16233f;
+  --sky-mid: #2f4d7a;
+  --sky-light: #6f9cc9;
+  --cloud: #f4f7fb;
+  --amber: #e8a94c;
+  --text-dark: #1c2434;
+  --text-soft: #5b6577;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  color: var(--text-dark);
+}
+
+/* ============================================
+   App shell — replaces `bg-gray-500` on the
+   outer wrapper in App.jsx
+   ============================================ */
+.weather-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--sky-deep) 0%, var(--sky-mid) 55%, var(--sky-light) 100%);
+}
+
+/* soft ambient cloud glow, purely CSS, no image assets */
+.weather-shell::before,
+.weather-shell::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.weather-shell::before {
+  width: 380px;
+  height: 380px;
+  background: var(--sky-light);
+  top: -120px;
+  left: -100px;
+}
+
+.weather-shell::after {
+  width: 320px;
+  height: 320px;
+  background: var(--amber);
+  bottom: -100px;
+  right: -80px;
+  opacity: 0.18;
+}
+
+/* ============================================
+   Card — replaces `bg-white p-10` on the card
+   ============================================ */
+.weather-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(244, 247, 251, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  padding: 2.25rem 2rem;
+  box-shadow: 0 20px 50px rgba(22, 35, 63, 0.35);
+}
+
+.weather-card h1,
+.weather-eyebrow {
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.weather-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sky-mid);
+  margin: 0 0 0.4rem;
+}
+
+/* ============================================
+   Input + button — replaces `border p-4 rounded-md`
+   and `bg-red-500 text-white ms-4 p-4 rounded`
+   ============================================ */
+.weather-input-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.weather-input {
+  flex: 1;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #cdd9e6;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-dark);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.weather-input::placeholder {
+  color: #9aa7b8;
+}
+
+.weather-input:focus {
+  outline: none;
+  border-color: var(--sky-mid);
+  box-shadow: 0 0 0 3px rgba(47, 77, 122, 0.15);
+}
+
+.weather-btn {
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #fff;
+  background: var(--sky-mid);
+  border: none;
+  padding: 0.85rem 1.4rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.weather-btn:hover {
+  background: var(--sky-deep);
+}
+
+.weather-btn:active {
+  transform: scale(0.97);
+}
+
+.weather-btn:focus-visible,
+.weather-input:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Result display
+   ============================================ */
+.weather-city {
+  font-family: "Sora", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 0.2rem;
+}
+
+.weather-country {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  margin: 0 0 1rem;
+}
+
+.weather-condition {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--sky-mid);
+  background: rgba(47, 77, 122, 0.08);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.weather-state {
+  text-align: center;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-btn {
+    transition: none;
+  }
+}
